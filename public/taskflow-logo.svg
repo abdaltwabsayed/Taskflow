@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Taskflow logo</title>
+  <desc id="desc">A mint rounded square containing a navy checklist with a completed check mark.</desc>
+  <rect width="512" height="512" rx="116" fill="#35D6B0"/>
+  <path d="M157 146h198a28 28 0 0 1 28 28v164a28 28 0 0 1-28 28H157a28 28 0 0 1-28-28V174a28 28 0 0 1 28-28Z" fill="#17263D"/>
+  <path d="m171 239 27 27 48-54" fill="none" stroke="#35D6B0" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268 222h75M171 315h27l48-48m22 18h75" fill="none" stroke="#F4F7FB" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="171" cy="315" r="9" fill="#35D6B0"/>
+</svg>
