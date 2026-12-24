@@ -1,3 +1,285 @@
-/* You can add global styles to this file, and also import other style files */
 
-@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   TASKFLOW — ELECTRIC BOTANICAL
+   Tailwind CSS v4
+========================================= */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand colors */
+  --color-primary: #CCFF80;
+  --color-on-primary: #213600;
+  --color-primary-container: #A3E635;
+  --color-on-primary-container: #416400;
+
+  --color-secondary: #FFB95F;
+  --color-on-secondary: #472A00;
+  --color-secondary-container: #EE9800;
+  --color-on-secondary-container: #5B3800;
+
+  --color-tertiary: #B1FFD7;
+  --color-on-tertiary: #003825;
+  --color-tertiary-container: #54EBAF;
+  --color-on-tertiary-container: #006747;
+
+  /* Semantic colors */
+  --color-error: #FFB3AD;
+  --color-on-error: #68000A;
+  --color-error-container: #930013;
+
+  /* Dark surfaces */
+  --color-background: #101511;
+  --color-on-background: #DFE4DD;
+
+  --color-surface: #101511;
+  --color-surface-dim: #0D110E;
+  --color-surface-bright: #353A36;
+
+  --color-surface-container-lowest: #0A0F0C;
+  --color-surface-container-low: #181D19;
+  --color-surface-container: #1C211D;
+  --color-surface-container-high: #262B27;
+  --color-surface-container-highest: #313631;
+
+  --color-on-surface: #DFE4DD;
+  --color-surface-variant: #424936;
+  --color-on-surface-variant: #C2CAB0;
+
+  --color-outline: #8C947C;
+  --color-outline-variant: #424936;
+
+  --color-inverse-surface: #DFE4DD;
+  --color-inverse-on-surface: #2D322D;
+  --color-inverse-primary: #446900;
+
+  /* Additional brand palette */
+  --color-electric-green: #CCFF80;
+  --color-growth-green: #A3F635;
+  --color-mint: #00C896;
+  --color-warm-gold: #F6B93B;
+  --color-obsidian: #101511;
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Geist", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-label: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+
+  /* Custom font sizes */
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 22px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Layout spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 32px;
+
+  /* Animation timing */
+  --ease-check-complete: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-fade-in: fade-in 220ms ease-out both;
+  --animate-slide-up: slide-up 300ms ease-out both;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--color-background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-container-highest);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* =========================================
+   REUSABLE BRAND UTILITIES
+========================================= */
+
+.glass-panel {
+  background: rgb(28 33 29 / 75%);
+  border: 1px solid rgb(194 202 176 / 10%);
+  backdrop-filter: blur(16px);
+}
+
+.brand-glow {
+  box-shadow: 0 0 24px rgb(204 255 128 / 12%);
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, #CCFF80, #54EBAF);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.task-checkbox {
+  accent-color: var(--color-primary);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   RESPONSIVE TYPOGRAPHY
+========================================= */
+
+@media (max-width: 640px) {
+  :root {
+    --text-display-lg: 28px;
+    --text-display-lg--line-height: 34px;
+    --text-headline-lg: 24px;
+    --text-headline-lg--line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
