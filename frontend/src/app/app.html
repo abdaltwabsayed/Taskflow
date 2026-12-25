@@ -1,15 +1,14 @@
 <main>
-  <h1>{{ title }}</h1>
+  <h1 class="text-gradient">{{ title }}</h1>
   <p>{{ description }}</p>
-  @if (loggedIn) {
+  @if (user.loggedIn) {
   <div>
-    <p>Welcome, {{ userName }}!</p>
-    <button id="text-gradient" (click)="logout()">Logout</button>
+    <p>Welcome, {{ user.email.split('@')[0] }}!</p>
+    <button class="btn-gradient" (click)="logout()">Logout</button>
   </div>
+  <app-profile></app-profile>
   } @else {
-  <div>
-    <p>Please log in to access more features.</p>
-    <button id="text-gradient" (click)="login()">Login</button>
-  </div>
+  <app-login></app-login>
   }
 </main>
+<router-outlet></router-outlet>

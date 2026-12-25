@@ -222,6 +222,16 @@ button {
   color: transparent;
 }
 
+.btn-gradient {
+  background: linear-gradient(110deg, #CCFF80, #54EBAF);
+  color: var(--color-on-primary);
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
 .task-checkbox {
   accent-color: var(--color-primary);
 }

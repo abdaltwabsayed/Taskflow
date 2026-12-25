@@ -1,9 +1,18 @@
-<div id="text-gradient" class="login-card">
-    <form action="POST" (submit)="onSubmit($event)">
-        <label for="email">Username:</label>
-        <input type="text" id="email" name="email" required>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-        <button type="submit">Login</button>
+<div class="mx-auto w-full max-w-sm rounded-lg border border-outline-variant bg-surface-container p-6">
+    <h2 class="mb-5 text-center text-headline-md text-primary">Login Form</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <label for="email" class="mb-1 block text-on-surface-variant">Email:</label>
+        <input type="email" id="email" formControlName="email"
+            class="mb-3 w-full rounded-sm border border-outline bg-surface p-2 text-on-surface">
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+        <p class="mb-3 text-error">Enter a valid email address.</p>
+        }
+        <label for="password" class="mb-1 block text-on-surface-variant">Password:</label>
+        <input type="password" id="password" formControlName="password"
+            class="mb-3 w-full rounded-sm border border-outline bg-surface p-2 text-on-surface">
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+        <p class="mb-3 text-error">Password must be at least 6 characters.</p>
+        }
+        <button type="submit" class="btn-gradient">Login</button>
     </form>
 </div>

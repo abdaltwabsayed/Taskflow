@@ -1,12 +1,12 @@
-import { Injectable, Service } from '@angular/core';
+import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
-export class User {
+export class UserService {
     private currentUser = {
-        name: 'Guest',
         email: '',
+        password: '',
         loggedIn: false
     };
 
@@ -14,15 +14,15 @@ export class User {
         return this.currentUser;
     }
 
-    login(userName: string, email: string) {
-        this.currentUser.name = userName;
+    login(email: string, password: string) {
         this.currentUser.email = email;
+        this.currentUser.password = password;
         this.currentUser.loggedIn = true;
     }
 
     logout() {
-        this.currentUser.name = 'Guest';
         this.currentUser.email = '';
+        this.currentUser.password = '';
         this.currentUser.loggedIn = false;
     }
 }
