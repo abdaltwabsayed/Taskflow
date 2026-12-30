@@ -1,2 +1,6 @@
-<h1>404 - Page Not Found</h1>
-<p>The page you are looking for does not exist.</p>
+<main class="flex min-h-screen flex-col items-center justify-center gap-4 p-4 text-center">
+  <p class="text-gradient font-display text-display-lg">404</p>
+  <h1 class="font-headline text-headline-md">{{ i18n.t('notFound.title') }}</h1>
+  <p class="text-body-md text-on-surface-variant">{{ i18n.t('notFound.text') }}</p>
+  <a routerLink="/" class="btn-primary">{{ i18n.t('notFound.back') }}</a>
+</main>

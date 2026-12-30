@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: taskflow
+  mongodb:
+    # The database is created the first time something is saved.
+    # Open the same address in MongoDB Compass to see the data.
+    uri: ${MONGODB_URI:mongodb://localhost:27017/taskflow}
+  data:
+    mongodb:
+      # Creates the indexes marked with @Indexed, like the unique email.
+      auto-index-creation: true
+
+taskflow:
+  # Signs the login tokens (at least 32 characters). When empty, a random one is
+  # made at startup, so everyone has to log in again after a restart.
+  jwt-secret: ${JWT_SECRET:}

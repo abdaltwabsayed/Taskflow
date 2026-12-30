@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.css',
+  imports: [RouterLink],
   templateUrl: './not-found.html',
 })
-export class NotFound {}
+export class NotFound {
+  protected i18n = inject(I18nService);
+}

@@ -1,0 +1,51 @@
+<article class="card flex items-start gap-4 p-4 transition-colors hover:border-outline sm:items-center">
+  <input
+    type="checkbox"
+    class="task-checkbox mt-0.5 sm:mt-0"
+    [checked]="!!task().completedAt"
+    [attr.aria-label]="i18n.t('task.complete', { title: task().title })"
+    (click)="$event.preventDefault(); workspace.toggleTask(task())"
+  />
+
+  <div class="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <button
+      type="button"
+      class="flex min-w-0 flex-1 flex-col gap-1 text-start"
+      (click)="ui.taskDialog.set({ task: task() })"
+    >
+      <span
+        class="text-title-md wrap-anywhere"
+        [class]="task().completedAt ? 'text-on-surface-variant line-through' : 'text-on-surface'"
+      ><bdi>{{ task().title }}</bdi></span>
+      <span class="flex flex-wrap items-center gap-2 text-label-md text-on-surface-variant">
+        @if (project(); as project) {
+          <span class="flex items-center gap-1">
+            <span class="size-2 shrink-0 rounded-full" [class]="colors[project.color]"></span>
+            <bdi>{{ project.name }}</bdi>
+          </span>
+        }
+        <span class="font-mono text-outline" dir="ltr">{{ code(task()) }}</span>
+      </span>
+    </button>
+
+    <div class="flex flex-wrap items-center gap-2 text-label-sm">
+      @if (task().completedAt) {
+        <span class="rounded-full bg-primary-container px-2 py-1 text-on-primary">{{ i18n.t('task.done') }}</span>
+      } @else {
+        <span class="rounded-full px-2 py-1" [class]="priorityStyle[task().priority]">
+          {{ i18n.t(`priority.${task().priority}`) }}
+        </span>
+        @if (due(); as due) {
+          <span
+            class="flex items-center gap-1 rounded border bg-surface-container-lowest px-2 py-1 tabular-nums"
+            [class]="overdue() ? 'border-error-container text-error' : 'border-outline-variant text-on-surface'"
+          >
+            <span class="icon text-[14px]!" aria-hidden="true">schedule</span>
+            {{ due }}
+            @if (overdue()) { <span>· {{ i18n.t('task.overdue') }}</span> }
+          </span>
+        }
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,126 @@
+<header class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+  <div class="flex flex-col gap-1">
+    <span class="text-label-sm text-primary uppercase">
+      {{ i18n.date(workspace.today(), { weekday: 'long', month: 'short', day: 'numeric' }) }}
+    </span>
+    <h1 class="font-headline text-headline-lg text-balance">{{ greeting() }}</h1>
+    <p class="text-body-md text-on-surface-variant">
+      {{ i18n.t('dashboard.summary', { tasks: i18n.plural('tasks', activeToday()) }) }}
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <label class="relative flex w-full items-center sm:w-64">
+      <span class="sr-only">{{ i18n.t('dashboard.search') }}</span>
+      <span class="icon pointer-events-none absolute start-3 text-outline" aria-hidden="true">search</span>
+      <input #box id="task-search" type="search" class="field ps-10!" dir="auto"
+        [placeholder]="i18n.t('dashboard.search')" (input)="search.set(box.value)" />
+    </label>
+    <button type="button" class="btn-primary max-sm:w-full" (click)="newTask()">
+      <span class="icon" aria-hidden="true">add</span>{{ i18n.t('task.new') }}
+    </button>
+  </div>
+</header>
+
+<section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="card flex flex-col justify-between gap-4 p-6">
+    <h2 class="flex items-center justify-between text-label-md text-on-surface-variant">
+      {{ i18n.t('dashboard.completedToday') }}
+      <span class="icon text-primary" aria-hidden="true">check_circle</span>
+    </h2>
+    <div class="flex flex-col gap-2">
+      <p class="flex items-center gap-2">
+        <span dir="ltr" class="font-headline text-headline-lg tabular-nums">{{ stats().doneToday }} / {{ stats().dueToday }}</span>
+        <span class="text-label-sm text-primary">{{ stats().todayPercent }}%</span>
+      </p>
+      <div class="h-2 overflow-hidden rounded-full bg-surface-container-lowest">
+        <div class="h-full rounded-full bg-primary-container transition-all" [style.width.%]="stats().todayPercent"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card flex flex-col justify-between gap-4 p-6">
+    <h2 class="flex items-center justify-between text-label-md text-on-surface-variant">
+      {{ i18n.t('dashboard.streak') }}
+      <span class="icon text-secondary" aria-hidden="true">bolt</span>
+    </h2>
+    <div class="flex flex-col gap-1">
+      <p class="font-headline text-headline-lg">{{ i18n.plural('days', stats().streak) }}</p>
+      <p class="text-body-md text-secondary">{{ i18n.t('dashboard.streakHint') }}</p>
+    </div>
+  </article>
+
+  <article class="card flex flex-col justify-between gap-4 p-6">
+    <h2 class="flex items-center justify-between text-label-md text-on-surface-variant">
+      {{ i18n.t('dashboard.onTime') }}
+      <span class="icon icon-flip text-tertiary" aria-hidden="true">trending_up</span>
+    </h2>
+    <div class="flex flex-col gap-1">
+      <p class="font-headline text-headline-lg">{{ stats().onTimePercent === null ? '—' : stats().onTimePercent + '%' }}</p>
+      <p class="text-body-md text-on-surface-variant">
+        {{ i18n.t('dashboard.onTimeHint', { tasks: i18n.plural('tasks', stats().weekTotal) }) }}
+      </p>
+    </div>
+  </article>
+
+  <article class="card flex flex-col justify-between gap-4 p-6">
+    <h2 class="text-label-md text-on-surface-variant">{{ i18n.t('dashboard.weekly') }}</h2>
+    <ul class="flex gap-1">
+      @for (day of stats().week; track day.day) {
+        <li class="flex flex-1 flex-col items-center gap-1"
+          [title]="i18n.date(day.day) + ': ' + i18n.plural('tasks', day.count)">
+          <span class="flex h-10 w-full items-end">
+            <span class="w-full rounded-sm"
+              [style.height.%]="day.count ? 25 + (75 * day.count) / busiestDay() : 10"
+              [class]="!day.count ? 'bg-surface-container-highest' : $last ? 'bg-secondary-container' : 'bg-primary-container'"></span>
+          </span>
+          <span class="text-label-sm" [class]="$last ? 'text-secondary' : 'text-outline'">
+            {{ i18n.date(day.day, { weekday: 'narrow' }) }}
+          </span>
+          <span class="sr-only">{{ i18n.plural('tasks', day.count) }}</span>
+        </li>
+      }
+    </ul>
+  </article>
+</section>
+
+<app-poem-quote />
+
+<section class="flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <h2 dir="auto" class="font-headline text-headline-md">{{ heading() }}</h2>
+      <span class="rounded-full bg-primary-container px-2 py-1 text-label-sm text-on-primary">
+        {{ i18n.plural('tasks', matching().length) }}
+      </span>
+      @if (project() || category()) {
+        <a routerLink="/" class="flex items-center gap-1 text-label-md text-on-surface-variant hover:text-primary">
+          <span class="icon text-[16px]!" aria-hidden="true">close</span>{{ i18n.t('dashboard.clear') }}
+        </a>
+      }
+    </div>
+    <div class="flex rounded border border-outline-variant bg-surface-container-lowest p-1">
+      @for (name of tabs; track name) {
+        <button type="button" class="rounded px-4 py-1 text-label-md" [attr.aria-pressed]="tab() === name"
+          [class]="tab() === name ? 'bg-surface-container-high text-on-surface' : 'text-on-surface-variant hover:text-on-surface'"
+          (click)="tab.set(name)">{{ i18n.t(`dashboard.${name}`) }}</button>
+      }
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    @for (task of visible(); track task.id) {
+      <app-task-row [task]="task" />
+    } @empty {
+      <div class="card flex flex-col items-center gap-2 p-8 text-center">
+        <img src="taskflow-mark-dark.png" alt="" class="size-14" />
+        <p class="font-headline text-headline-sm">{{ i18n.t('dashboard.empty') }}</p>
+        <p class="text-body-md text-on-surface-variant">{{ i18n.t('dashboard.emptyHint') }}</p>
+        @if (!workspace.tasks().length && !workspace.projects().length) {
+          <button type="button" class="btn-secondary mt-2" (click)="workspace.loadSampleData()">
+            {{ i18n.t('dashboard.sample') }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>

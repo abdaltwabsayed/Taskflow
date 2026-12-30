@@ -1,0 +1,48 @@
+<header class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+  <div class="flex flex-col gap-1">
+    <span class="text-label-sm text-primary uppercase">{{ i18n.date(workspace.today(), { month: 'long', year: 'numeric' }) }}</span>
+    <h1 class="font-headline text-headline-lg">{{ i18n.t('upcoming.title') }}</h1>
+    <p class="text-body-md text-on-surface-variant">
+      {{ i18n.t('upcoming.subtitle', { tasks: i18n.plural('tasks', total()) }) }}
+    </p>
+  </div>
+  <button type="button" class="btn-primary" (click)="ui.taskDialog.set({ dueDate: selectedDay() ?? workspace.today() })">
+    <span class="icon" aria-hidden="true">add</span>{{ i18n.t('upcoming.schedule') }}
+  </button>
+</header>
+
+<section class="grid grid-cols-7 gap-1 sm:gap-2">
+  @for (item of week(); track item.day) {
+    <button type="button" class="card flex min-w-0 flex-col items-center gap-1 px-0 py-3 transition-colors hover:border-primary sm:py-4"
+      [class]="selectedDay() === item.day ? 'border-primary! bg-surface-container-high!' : ''"
+      [attr.aria-pressed]="selectedDay() === item.day"
+      [attr.aria-label]="dayTitle(item.day) + ', ' + i18n.plural('tasks', item.tasks.length)"
+      (click)="select(item.day)">
+      <span class="max-w-full truncate text-label-sm uppercase max-sm:text-[10px]" [class]="$first ? 'text-primary' : 'text-outline'">
+        {{ i18n.date(item.day, { weekday: 'short' }) }}
+      </span>
+      <span class="font-headline text-headline-sm tabular-nums">{{ i18n.date(item.day, { day: 'numeric' }) }}</span>
+      <span class="flex h-1.5 gap-1">
+        @for (dot of item.dots; track dot) { <span class="size-1.5 rounded-full" [class]="dot"></span> }
+      </span>
+    </button>
+  }
+</section>
+
+@for (group of groups(); track group.day) {
+  <section class="flex flex-col gap-2">
+    <div class="flex items-center justify-between border-b border-outline-variant pb-1">
+      <h2 class="font-headline text-headline-sm">{{ dayTitle(group.day) }}</h2>
+      <span class="text-label-sm" [class]="group.day === workspace.today() ? 'text-primary' : 'text-outline'">
+        {{ i18n.plural('tasks', group.tasks.length) }}
+      </span>
+    </div>
+    @for (task of group.tasks; track task.id) { <app-task-row [task]="task" /> }
+  </section>
+} @empty {
+  <p class="card p-8 text-center text-body-md text-on-surface-variant">{{ i18n.t('upcoming.empty') }}</p>
+}
+
+@if (selectedDay()) {
+  <button type="button" class="btn-secondary self-center" (click)="selectedDay.set(null)">{{ i18n.t('upcoming.showWeek') }}</button>
+}

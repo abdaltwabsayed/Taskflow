@@ -1,0 +1,42 @@
+<header class="flex flex-col gap-1">
+  <h1 class="font-headline text-headline-lg">{{ i18n.t('nav.settings') }}</h1>
+  <p class="text-body-md text-on-surface-variant">{{ i18n.t('settings.subtitle') }}</p>
+</header>
+
+<section class="card flex max-w-2xl flex-col divide-y divide-outline-variant px-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 py-5">
+    <div>
+      <h2 class="text-title-md">{{ i18n.t('settings.account') }}</h2>
+      <p class="text-body-md text-on-surface-variant"><bdi>{{ auth.user()?.name }}</bdi> · <bdi>{{ auth.user()?.email }}</bdi></p>
+    </div>
+    <button type="button" class="btn-secondary" (click)="auth.logout()">{{ i18n.t('nav.logout') }}</button>
+  </div>
+
+  <label class="flex items-center justify-between gap-4 py-5">
+    <span class="text-title-md">{{ i18n.t('settings.language') }}</span>
+    <select #language class="field w-auto!" (change)="i18n.language.set(language.value === 'ar' ? 'ar' : 'en')">
+      <option value="en" [selected]="i18n.language() === 'en'">English</option>
+      <option value="ar" [selected]="i18n.language() === 'ar'">العربية</option>
+    </select>
+  </label>
+
+  <label class="flex items-center justify-between gap-4 py-5">
+    <span>
+      <span class="block text-title-md">{{ i18n.t('settings.light') }}</span>
+      <span class="text-body-md text-on-surface-variant">{{ i18n.t('settings.lightHint') }}</span>
+    </span>
+    <input #light type="checkbox" class="task-checkbox" [checked]="ui.mouseLight()" (change)="ui.mouseLight.set(light.checked)" />
+  </label>
+
+  <div class="flex flex-col gap-3 py-5">
+    <h2 class="text-title-md">{{ i18n.t('settings.shortcuts') }}</h2>
+    <ul class="flex flex-wrap gap-4 text-label-md text-on-surface-variant">
+      @for (shortcut of shortcuts; track shortcut.key) {
+        <li class="flex items-center gap-2">
+          <kbd class="rounded-sm border border-outline-variant bg-surface-container-lowest px-1.5 py-1 font-mono text-primary">{{ shortcut.key }}</kbd>
+          {{ i18n.t(shortcut.label) }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>

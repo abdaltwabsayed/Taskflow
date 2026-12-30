@@ -1,0 +1,42 @@
+@if (next(); as task) {
+  <header class="flex flex-col gap-1">
+    <span class="text-label-sm text-primary uppercase">{{ i18n.t('focus.eyebrow') }}</span>
+    <h1 class="font-headline text-headline-lg">{{ i18n.t('nav.focus') }}</h1>
+    <p class="text-body-md text-on-surface-variant">{{ i18n.t('focus.subtitle') }}</p>
+  </header>
+
+  <section class="card brand-glow flex flex-col items-center gap-4 border-primary/50! p-8 text-center">
+    <span class="text-label-sm text-primary uppercase">{{ i18n.t('focus.next') }}</span>
+    <h2 dir="auto" class="font-headline text-headline-lg text-balance wrap-anywhere">{{ task.title }}</h2>
+    @if (task.notes) { <p dir="auto" class="max-w-prose text-body-lg whitespace-pre-line text-on-surface-variant wrap-anywhere">{{ task.notes }}</p> }
+    <button type="button" class="btn-primary mt-2" (click)="workspace.toggleTask(task)">
+      <span class="icon" aria-hidden="true">check</span>{{ i18n.t('focus.complete') }}
+    </button>
+  </section>
+
+  @if (later().length) {
+    <section class="flex flex-col gap-2">
+      <h2 class="font-headline text-headline-sm">{{ i18n.t('focus.then') }}</h2>
+      @for (task of later(); track task.id) { <app-task-row [task]="task" /> }
+    </section>
+  }
+} @else {
+  <section class="m-auto flex w-full max-w-lg flex-col items-center gap-6 rounded-lg border border-outline-variant bg-surface-container/80 p-8 text-center">
+    <div class="flex size-28 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest">
+      <div class="flex size-20 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high">
+        <img src="taskflow-mark-dark.png" alt="" class="size-12" />
+      </div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <span class="text-label-sm text-primary uppercase">{{ i18n.t('focus.clear') }}</span>
+      <h1 class="font-headline text-headline-lg">{{ i18n.t('focus.clearTitle') }}</h1>
+      <p class="text-body-md text-pretty text-on-surface-variant">{{ i18n.t('focus.clearHint') }}</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2">
+      <button type="button" class="btn-primary" (click)="ui.taskDialog.set({})">
+        <span class="icon" aria-hidden="true">add</span>{{ i18n.t('focus.create') }}
+      </button>
+      <a routerLink="/upcoming" class="btn-secondary">{{ i18n.t('focus.browse') }}</a>
+    </div>
+  </section>
+}

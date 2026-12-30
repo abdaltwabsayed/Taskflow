@@ -1,13 +1,25 @@
 import { Routes } from '@angular/router';
-import { Login } from './login/login';
-import { Home } from './pages/home/home';
-import { About } from './pages/about/about';
-import { NotFound } from './pages/not-found/not-found';
+import { authGuard, guestGuard } from './core/auth.guard';
+
+// loadComponent downloads a page only when it is first opened.
+const login = () => import('./features/auth/login').then((m) => m.Login);
 
 export const routes: Routes = [
-    { path: '', component: Home },
-    { path: 'login', component: Login },
-    { path: 'about', component: About },
-    { path: 'not-found', component: NotFound },
-    { path: '**', redirectTo: 'not-found', pathMatch: 'full'}
+  { path: 'login', canActivate: [guestGuard], loadComponent: login },
+  { path: 'register', canActivate: [guestGuard], loadComponent: login, data: { register: true } },
+  {
+    // These pages share the shell: the sidebar and the dialogs.
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () => import('./layout/shell').then((m) => m.Shell),
+    children: [
+      { path: '', loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard) },
+      { path: 'projects', loadComponent: () => import('./features/projects/projects').then((m) => m.Projects) },
+      { path: 'upcoming', loadComponent: () => import('./features/upcoming/upcoming').then((m) => m.Upcoming) },
+      { path: 'focus', loadComponent: () => import('./features/focus/focus').then((m) => m.Focus) },
+      { path: 'settings', loadComponent: () => import('./features/settings/settings').then((m) => m.Settings) },
+      { path: 'about', loadComponent: () => import('./pages/about/about').then((m) => m.About) },
+    ],
+  },
+  { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound) },
 ];

@@ -1,0 +1,73 @@
+<dialog #dialog class="modal" aria-labelledby="task-dialog-title" (close)="close()">
+  <form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="save()">
+    <header class="flex items-center justify-between">
+      <h2 id="task-dialog-title" class="font-headline text-headline-md">
+        {{ i18n.t(task ? 'task.edit' : 'task.new') }}
+      </h2>
+      <button type="button" class="flex rounded p-1 text-on-surface-variant hover:bg-surface-container-highest"
+        [attr.aria-label]="i18n.t('common.close')" (click)="close()">
+        <span class="icon" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <label class="field-label">
+      {{ i18n.t('task.title') }}
+      <input class="field" dir="auto" formControlName="title" maxlength="200" autofocus
+        [class.border-error!]="form.controls.title.touched && form.controls.title.invalid" />
+    </label>
+
+    <label class="field-label">
+      {{ i18n.t('task.notes') }}
+      <textarea class="field" dir="auto" rows="3" formControlName="notes" maxlength="1000"></textarea>
+    </label>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="field-label">
+        {{ i18n.t('task.project') }}
+        <select class="field" formControlName="projectId">
+          <option [ngValue]="null">{{ i18n.t('task.noProject') }}</option>
+          @for (project of workspace.projects(); track project.id) {
+            <option [ngValue]="project.id">{{ project.name }}</option>
+          }
+        </select>
+      </label>
+      <label class="field-label">
+        {{ i18n.t('task.priority') }}
+        <select class="field" formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <option [value]="priority">{{ i18n.t(`priority.${priority}`) }}</option>
+          }
+        </select>
+      </label>
+      <label class="field-label">
+        {{ i18n.t('task.dueDate') }}
+        <input type="date" class="field" formControlName="dueDate" />
+      </label>
+      <label class="field-label">
+        {{ i18n.t('task.dueTime') }}
+        <input type="time" class="field" formControlName="dueTime" />
+      </label>
+    </div>
+
+    <label class="field-label">
+      {{ i18n.t('task.category') }}
+      <input class="field" dir="auto" formControlName="category" maxlength="40" list="categories" />
+      <datalist id="categories">
+        @for (category of workspace.categories(); track category) { <option [value]="category"></option> }
+      </datalist>
+    </label>
+
+    @if (failed()) { <p role="alert" class="text-body-md text-error">{{ i18n.t('common.error') }}</p> }
+
+    <footer class="flex flex-wrap items-center justify-end gap-2 pt-2">
+      @if (task) {
+        <button type="button" class="me-auto rounded px-2 py-2 text-label-lg text-error hover:bg-surface-container-highest"
+          [disabled]="saving()" (click)="remove()">{{ i18n.t('common.delete') }}</button>
+      }
+      <button type="button" class="btn-secondary" (click)="close()">{{ i18n.t('common.cancel') }}</button>
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        {{ i18n.t(task ? 'common.save' : 'common.create') }}
+      </button>
+    </footer>
+  </form>
+</dialog>

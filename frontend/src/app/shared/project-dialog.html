@@ -1,0 +1,59 @@
+<dialog #dialog class="modal" aria-labelledby="project-dialog-title" (close)="close()">
+  <form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="save()">
+    <header class="flex items-center justify-between">
+      <h2 id="project-dialog-title" class="font-headline text-headline-md">
+        {{ i18n.t(project ? 'projects.edit' : 'projects.new') }}
+      </h2>
+      <button type="button" class="flex rounded p-1 text-on-surface-variant hover:bg-surface-container-highest"
+        [attr.aria-label]="i18n.t('common.close')" (click)="close()">
+        <span class="icon" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <label class="field-label">
+      {{ i18n.t('projects.name') }}
+      <input class="field" dir="auto" formControlName="name" maxlength="100" autofocus
+        [class.border-error!]="form.controls.name.touched && form.controls.name.invalid" />
+    </label>
+
+    <label class="field-label">
+      {{ i18n.t('projects.description') }}
+      <textarea class="field" dir="auto" rows="3" formControlName="description" maxlength="500"></textarea>
+    </label>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="field-label">
+        {{ i18n.t('projects.milestone') }}
+        <input class="field" dir="auto" formControlName="milestone" maxlength="100" />
+      </label>
+      <label class="field-label">
+        {{ i18n.t('task.dueDate') }}
+        <input type="date" class="field" formControlName="dueDate" />
+      </label>
+    </div>
+
+    <fieldset class="field-label">
+      <legend class="mb-2">{{ i18n.t('projects.color') }}</legend>
+      <div class="flex gap-3">
+        @for (color of colors; track color) {
+          <input type="radio" formControlName="color" [value]="color" [attr.aria-label]="i18n.t(`color.${color}`)"
+            class="size-7 cursor-pointer appearance-none rounded-full outline-offset-2 checked:outline-2 checked:outline-on-surface"
+            [class]="colorStyle[color]" />
+        }
+      </div>
+    </fieldset>
+
+    @if (failed()) { <p role="alert" class="text-body-md text-error">{{ i18n.t('common.error') }}</p> }
+
+    <footer class="flex flex-wrap items-center justify-end gap-2 pt-2">
+      @if (project) {
+        <button type="button" class="me-auto rounded px-2 py-2 text-label-lg text-error hover:bg-surface-container-highest"
+          [disabled]="saving()" (click)="remove()">{{ i18n.t('common.delete') }}</button>
+      }
+      <button type="button" class="btn-secondary" (click)="close()">{{ i18n.t('common.cancel') }}</button>
+      <button type="submit" class="btn-primary" [disabled]="saving()">
+        {{ i18n.t(project ? 'common.save' : 'common.create') }}
+      </button>
+    </footer>
+  </form>
+</dialog>

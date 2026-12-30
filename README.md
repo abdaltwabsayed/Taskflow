@@ -1,38 +1,42 @@
 # Taskflow
 
-Taskflow is organized as a separate frontend and backend:
+A task manager in English and Arabic, built with Angular, Spring Boot and MongoDB.
 
-- `frontend/` contains the Angular application.
-- `backend/` is reserved for the Spring Boot application.
+## Run it
 
-## Planned structure
+MongoDB must be running. Then use two terminals:
+
+```powershell
+# Terminal 1: the API, on http://localhost:8080
+cd backend
+.\run.cmd
+
+# Terminal 2: the website, on http://localhost:4200
+cd frontend
+npm install
+npm start
+```
+
+Open http://localhost:4200, create an account, and press **Load sample data** to see the app filled in.
+
+Tests: `.\run.cmd test` in `backend`, `npm test` in `frontend`.
+
+## Structure
 
 ```text
 taskflow/
-├── docs/
-│   └── design/                 # design system and screenshots
-├── frontend/
-│   └── src/
-│       └── app/
-│           ├── core/           # auth, guards, interceptors
-│           ├── layout/         # shell, sidebar
-│           ├── shared/         # buttons, badges, pipes
-│           └── features/
-│               ├── auth/       # login, register
-│               ├── dashboard/
-│               ├── tasks/      # task list, row, form, service, model
-│               ├── projects/
-│               └── upcoming/
-└── backend/
-    └── src/
-        ├── main/
-        │   ├── java/com/yourname/taskflow/
-        │   │   ├── config/     # security, CORS
-        │   │   ├── common/     # error handling
-        │   │   ├── auth/
-        │   │   ├── user/
-        │   │   ├── task/       # controller, service, repository, entity, DTOs
-        │   │   └── project/
-        │   └── resources/     # application.yml, db/migration/
-        └── test/java/
+├── docs/design/                # design system and screenshots
+├── frontend/src/app/
+│   ├── core/                   # login, API calls, shared state, translations (i18n/en.ts, ar.ts)
+│   ├── layout/                 # shell (page frame) and sidebar
+│   ├── shared/                 # task row, dialogs, poem quote, mouse light
+│   ├── features/               # one folder per page: auth, dashboard, projects, upcoming, focus, settings
+│   └── pages/                  # about, not found
+└── backend/src/main/java/com/taskflow/
+    ├── config/                 # security, MongoDB
+    ├── auth/  user/            # register, login, users
+    ├── task/  project/         # entity, repository, controller
+    └── sample/                 # example data
 ```
+
+The website calls `/api/...` on its own address, and `frontend/proxy.conf.json` forwards those calls to the backend.

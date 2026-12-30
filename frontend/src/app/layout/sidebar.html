@@ -1,0 +1,114 @@
+<!-- "hide" is added to texts that disappear when the desktop sidebar is collapsed -->
+@let hide = ui.sidebarCollapsed() ? 'lg:hidden' : '';
+@let center = ui.sidebarCollapsed() ? 'lg:justify-center' : '';
+
+@if (ui.drawerOpen()) {
+  <div class="fixed inset-0 z-40 animate-fade-in bg-black/60 lg:hidden" (click)="ui.drawerOpen.set(false)"></div>
+}
+
+<aside
+  class="fixed inset-y-0 start-0 z-50 flex w-[260px] flex-col justify-between gap-6 overflow-y-auto border-e border-outline-variant bg-surface-container-lowest p-6 transition-all duration-220 lg:visible lg:sticky lg:top-0 lg:z-10 lg:h-screen lg:translate-x-0 lg:rtl:translate-x-0"
+  [class]="
+    (ui.drawerOpen() ? 'translate-x-0' : 'invisible -translate-x-full rtl:translate-x-full') +
+    (ui.sidebarCollapsed() ? ' lg:w-[76px] lg:px-3' : '')
+  "
+>
+  <div class="flex flex-col gap-8">
+    <div class="flex items-center justify-between gap-2" [class]="ui.sidebarCollapsed() ? 'lg:flex-col' : ''">
+      <a routerLink="/" class="flex items-center gap-2" aria-label="Taskflow" (click)="ui.drawerOpen.set(false)">
+        <img src="taskflow-mark-dark.png" alt="" class="size-10" />
+        <span class="flex flex-col" [class]="hide">
+          <span class="font-headline text-headline-sm leading-none! text-on-surface">Taskflow</span>
+          <span class="text-label-sm text-outline">{{ i18n.t('nav.tagline') }}</span>
+        </span>
+      </a>
+      <button type="button" class="flex rounded p-1.5 text-on-surface-variant hover:bg-surface-container lg:hidden"
+        [attr.aria-label]="i18n.t('nav.close')" (click)="ui.drawerOpen.set(false)">
+        <span class="icon" aria-hidden="true">close</span>
+      </button>
+      <button type="button" class="hidden rounded p-1.5 text-on-surface-variant hover:bg-surface-container hover:text-on-surface lg:flex"
+        [attr.aria-label]="i18n.t(ui.sidebarCollapsed() ? 'nav.expand' : 'nav.collapse')"
+        [title]="i18n.t(ui.sidebarCollapsed() ? 'nav.expand' : 'nav.collapse')"
+        [attr.aria-expanded]="!ui.sidebarCollapsed()"
+        (click)="ui.sidebarCollapsed.set(!ui.sidebarCollapsed())">
+        <span class="icon icon-flip" aria-hidden="true">{{ ui.sidebarCollapsed() ? 'left_panel_open' : 'left_panel_close' }}</span>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-1" [attr.aria-label]="i18n.t('nav.workspace')">
+      <span class="mb-1 px-2 text-label-sm text-outline uppercase" [class]="hide">{{ i18n.t('nav.workspace') }}</span>
+      @for (link of links(); track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="border-outline-variant! bg-surface-container text-primary!"
+          #active="routerLinkActive" ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'exact', fragment: 'ignored', matrixParams: 'ignored' }"
+          class="flex items-center gap-2 rounded border border-transparent p-2 text-label-lg text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+          [class]="center" [title]="i18n.t(link.label)" (click)="ui.drawerOpen.set(false)">
+          <span class="icon" aria-hidden="true">{{ link.icon }}</span>
+          <span class="flex-1" [class]="hide">{{ i18n.t(link.label) }}</span>
+          <span class="text-label-sm tabular-nums"
+            [class]="(active.isActive ? 'rounded-full bg-primary-container px-2 py-0.5 text-on-primary ' : 'text-outline ') + hide">{{ link.count }}</span>
+        </a>
+      }
+    </nav>
+
+    @if (projects().length) {
+      <div class="flex flex-col gap-1">
+        <span class="mb-1 px-2 text-label-sm text-outline uppercase" [class]="hide">{{ i18n.t('nav.projects') }}</span>
+        @for (project of projects(); track project.id) {
+          <a routerLink="/" [queryParams]="{ project: project.id }" routerLinkActive="bg-surface-container text-on-surface!"
+            class="flex items-center gap-2 rounded px-2 py-1.5 text-body-md text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface"
+            [class]="center" [title]="project.name" (click)="ui.drawerOpen.set(false)">
+            <span class="size-2.5 shrink-0 rounded-full" [class]="colors[project.color]"></span>
+            <span dir="auto" class="min-w-0 flex-1 truncate text-start" [class]="hide">{{ project.name }}</span>
+            <span class="text-label-sm text-outline tabular-nums" [class]="hide">{{ project.count }}</span>
+          </a>
+        }
+      </div>
+    }
+
+    @if (workspace.categories().length) {
+      <div class="flex flex-col gap-1" [class]="hide">
+        <span class="mb-1 px-2 text-label-sm text-outline uppercase">{{ i18n.t('nav.categories') }}</span>
+        <div class="flex flex-wrap gap-1 px-2">
+          @for (category of workspace.categories(); track category) {
+            <a routerLink="/" [queryParams]="{ category }" routerLinkActive="border-primary! text-primary!"
+              class="rounded border border-outline-variant bg-surface-container px-2 py-1 text-label-sm text-on-surface-variant hover:text-on-surface"
+              (click)="ui.drawerOpen.set(false)"><bdi>{{ category }}</bdi></a>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1 border-t border-outline-variant pt-4">
+    <button type="button"
+      class="flex items-center gap-2 rounded p-2 text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+      [class]="center" [title]="i18n.language() === 'ar' ? 'English' : 'العربية'" (click)="i18n.toggle()">
+      <span class="icon" aria-hidden="true">translate</span>
+      <span [class]="hide">{{ i18n.language() === 'ar' ? 'English' : 'العربية' }}</span>
+    </button>
+    @for (link of footerLinks; track link.path) {
+      <a [routerLink]="link.path" routerLinkActive="text-primary!" ariaCurrentWhenActive="page"
+        class="flex items-center gap-2 rounded p-2 text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
+        [class]="center" [title]="i18n.t(link.label)" (click)="ui.drawerOpen.set(false)">
+        <span class="icon" aria-hidden="true">{{ link.icon }}</span>
+        <span [class]="hide">{{ i18n.t(link.label) }}</span>
+      </a>
+    }
+
+    @if (auth.user(); as user) {
+      <div class="mt-1 flex items-center gap-2 rounded border border-outline-variant bg-surface-container p-2"
+        [class]="ui.sidebarCollapsed() ? 'lg:flex-col' : ''">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-high text-label-md text-primary uppercase">{{ user.name.slice(0, 1) }}</span>
+        <span class="flex min-w-0 flex-1 flex-col" [class]="hide">
+          <span class="truncate text-label-lg text-on-surface"><bdi>{{ user.name }}</bdi></span>
+          <span class="truncate text-label-md text-outline"><bdi>{{ user.email }}</bdi></span>
+        </span>
+        <button type="button" class="flex rounded p-1 text-on-surface-variant hover:text-error"
+          [attr.aria-label]="i18n.t('nav.logout')" [title]="i18n.t('nav.logout')" (click)="auth.logout()">
+          <span class="icon icon-flip" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    }
+  </div>
+</aside>

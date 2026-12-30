@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { PoemQuote } from '../../shared/poem-quote';
 
 @Component({
-  imports: [],
   selector: 'app-about',
-  styleUrl: './about.css',
+  imports: [PoemQuote],
   templateUrl: './about.html',
 })
-export class About {}
+export class About {
+  protected i18n = inject(I18nService);
+}

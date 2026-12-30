@@ -1,0 +1,67 @@
+<header class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+  <div class="flex flex-col gap-1">
+    <span class="text-label-sm text-primary uppercase">{{ i18n.t('projects.eyebrow') }}</span>
+    <h1 class="font-headline text-headline-lg">{{ i18n.t('nav.projects') }}</h1>
+    <p class="text-body-md text-on-surface-variant">{{ i18n.t('projects.subtitle') }}</p>
+  </div>
+  <button type="button" class="btn-primary" (click)="ui.projectDialog.set({})">
+    <span class="icon" aria-hidden="true">add</span>{{ i18n.t('projects.new') }}
+  </button>
+</header>
+
+<section class="grid gap-6 md:grid-cols-2">
+  @for (card of cards(); track card.project.id) {
+    <article class="card flex flex-col justify-between gap-6 p-6 transition-colors hover:border-primary">
+      <div class="flex flex-col gap-4">
+        <header class="flex items-start justify-between gap-4">
+          <h2 class="flex min-w-0 items-center gap-2 font-headline text-headline-sm">
+            <span class="size-3 shrink-0 rounded-full" [class]="colors[card.project.color]"></span>
+            <bdi class="min-w-0 wrap-anywhere">{{ card.project.name }}</bdi>
+          </h2>
+          <span class="shrink-0 rounded-full px-2 py-1 text-label-sm" [class]="card.status.style">{{ i18n.t(card.status.label) }}</span>
+        </header>
+        @if (card.project.description) {
+          <p dir="auto" class="text-body-md text-on-surface-variant wrap-anywhere">{{ card.project.description }}</p>
+        }
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-label-md">
+              @if (card.project.milestone) {
+                {{ i18n.t('projects.milestone') }}: <bdi>{{ card.project.milestone }}</bdi>
+              } @else {
+                {{ i18n.t('projects.progress') }}
+              }
+            </span>
+            <span dir="ltr" class="shrink-0 text-label-sm text-primary tabular-nums">{{ card.done }} / {{ card.total }} ({{ card.progress }}%)</span>
+          </div>
+          <div class="h-2 overflow-hidden rounded-full bg-surface-container-lowest">
+            <div class="h-full rounded-full" [class]="colors[card.project.color]" [style.width.%]="card.progress"></div>
+          </div>
+        </div>
+      </div>
+      <footer class="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant pt-4">
+        <span class="text-label-sm text-outline">
+          @if (card.project.dueDate; as due) { {{ i18n.t('projects.due', { date: i18n.date(due) }) }} }
+        </span>
+        <div class="flex gap-2">
+          <button type="button" class="flex items-center rounded p-1.5 text-on-surface-variant hover:bg-surface-container-highest"
+            [attr.aria-label]="i18n.t('projects.edit') + ': ' + card.project.name" [title]="i18n.t('projects.edit')"
+            (click)="ui.projectDialog.set({ project: card.project })">
+            <span class="icon" aria-hidden="true">edit</span>
+          </button>
+          <a routerLink="/" [queryParams]="{ project: card.project.id }"
+            class="flex items-center gap-1 rounded bg-surface-container-high px-4 py-1 text-label-md hover:bg-surface-container-highest">
+            {{ i18n.t('projects.view') }}
+            <span class="icon icon-flip text-[16px]!" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+  } @empty {
+    <div class="card flex flex-col items-center gap-2 p-8 text-center md:col-span-2">
+      <span class="icon text-[40px]! text-primary" aria-hidden="true">folder_open</span>
+      <p class="font-headline text-headline-sm">{{ i18n.t('projects.empty') }}</p>
+      <p class="text-body-md text-on-surface-variant">{{ i18n.t('projects.emptyHint') }}</p>
+    </div>
+  }
+</section>

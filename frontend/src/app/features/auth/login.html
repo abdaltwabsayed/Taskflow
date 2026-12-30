@@ -1,0 +1,58 @@
+<main class="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 p-4 py-8">
+  <img src="taskflow-logo-dark.png" alt="Taskflow" class="h-20 w-auto" />
+
+  <section class="card w-full max-w-sm animate-slide-up p-6">
+    <h1 class="font-headline text-headline-md text-on-surface">
+      {{ i18n.t(register() ? 'auth.join' : 'auth.welcome') }}
+    </h1>
+    <p class="mt-1 mb-6 text-body-md text-on-surface-variant">
+      {{ i18n.t(register() ? 'auth.joinHint' : 'auth.loginHint') }}
+    </p>
+
+    <form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+      @if (register()) {
+        <label class="field-label">
+          {{ i18n.t('auth.name') }}
+          <input class="field" dir="auto" formControlName="name" autocomplete="name" maxlength="80" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <span class="text-error">{{ i18n.t('auth.nameError') }}</span>
+          }
+        </label>
+      }
+      <label class="field-label">
+        {{ i18n.t('auth.email') }}
+        <input type="email" class="field" dir="ltr" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="text-error">{{ i18n.t('auth.emailError') }}</span>
+        }
+      </label>
+      <label class="field-label">
+        {{ i18n.t('auth.password') }}
+        <input type="password" class="field" dir="ltr" formControlName="password"
+          [attr.autocomplete]="register() ? 'new-password' : 'current-password'" />
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <span class="text-error">{{ i18n.t(register() ? 'auth.passwordError' : 'auth.passwordRequired') }}</span>
+        }
+      </label>
+
+      @if (error(); as error) { <p role="alert" class="text-body-md text-error">{{ i18n.t(error) }}</p> }
+
+      <button type="submit" class="btn-gradient" [disabled]="sending()">
+        {{ i18n.t(register() ? 'auth.register' : 'auth.login') }}
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-body-md text-on-surface-variant">
+      {{ i18n.t(register() ? 'auth.hasAccount' : 'auth.noAccount') }}
+      <a [routerLink]="register() ? '/login' : '/register'" class="font-medium text-primary hover:underline"
+        (click)="error.set(null)">{{ i18n.t(register() ? 'auth.login' : 'auth.register') }}</a>
+    </p>
+  </section>
+
+  <app-poem-quote class="w-full" />
+
+  <button type="button" class="flex items-center gap-2 text-label-lg text-on-surface-variant hover:text-primary" (click)="i18n.toggle()">
+    <span class="icon" aria-hidden="true">translate</span>
+    {{ i18n.language() === 'ar' ? 'English' : 'العربية' }}
+  </button>
+</main>

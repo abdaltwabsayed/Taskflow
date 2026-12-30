@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskflow — Empty State</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#CCFF80',
+        'on-primary': '#213600',
+        'primary-container': '#A3E635',
+        'on-primary-container': '#416400',
+        'secondary': '#FFB95F',
+        'on-secondary': '#472A00',
+        'secondary-container': '#EE9800',
+        'on-secondary-container': '#5B3800',
+        'tertiary': '#B1FFD7',
+        'on-tertiary': '#003825',
+        'tertiary-container': '#54EBAF',
+        'on-tertiary-container': '#006747',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#101511',
+        'on-background': '#DFE4DD',
+        'surface': '#101511',
+        'surface-dim': '#0D110E',
+        'surface-bright': '#353A36',
+        'surface-container-lowest': '#0A0F0C',
+        'surface-container-low': '#181D19',
+        'surface-container': '#1C211D',
+        'surface-container-high': '#262B27',
+        'surface-container-highest': '#313631',
+        'on-surface': '#DFE4DD',
+        'surface-variant': '#424936',
+        'on-surface-variant': '#C2CAB0',
+        'outline': '#8C947C',
+        'outline-variant': '#424936',
+        'inverse-surface': '#DFE4DD',
+        'inverse-on-surface': '#2D322D',
+        'inverse-primary': '#446900',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'check-complete': '160ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'check-complete': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'check-complete': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden flex items-center justify-between px-gutter-md py-gutter-sm bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1C211D" stroke="#424936" stroke-width="1"></rect>
+            <path d="M8 18.5L13 23.5L24.5 9.5" stroke="#A3E635" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M13 23.5C13 18 10.5 14 7.5 12.5C10.5 12 13 13.5 14 16" stroke="#CCFF80" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Taskflow</span>
+        </div>
+      </div>
+      <a href="../dashboard/TaskflowDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">New task</span>
+      </a>
+    </header>
+
+    <!-- Sidebar Navigation Rail (Identical Shell) -->
+    <aside id="app-sidebar" class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant hidden lg:flex flex-col justify-between p-gutter-lg z-40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Taskflow logo">
+              <rect width="32" height="32" rx="8" fill="#1C211D" stroke="#424936" stroke-width="1"></rect>
+              <path d="M8.5 18L13.5 23L24 9.5" stroke="#A3E635" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M13.5 23C13.2 17.5 10.5 14 7.5 12.5C10.8 11.8 13.5 13.8 14.2 16.5" stroke="#CCFF80" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="24" cy="9.5" r="1.75" fill="#FFB95F"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface leading-none">Taskflow</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Studio</span>
+            </div>
+          </div>
+          <button id="close-mobile-menu" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase px-gutter-sm mb-gutter-xs">Workspace</span>
+          <a href="../dashboard/TaskflowDashboard.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">8</span>
+          </a>
+          <a href="../projects/TaskflowProjects.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label-lg">Projects</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">4</span>
+          </a>
+          <a href="../upcoming/TaskflowUpcoming.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-lg">Upcoming</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">9</span>
+          </a>
+          <a href="../empty-state/TaskflowEmptyState.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-container text-primary font-label text-label-lg border border-outline-variant transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+              <span data-design-text-token="label-lg">Focus Queue</span>
+            </span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase px-gutter-sm mb-gutter-xs">Projects</span>
+          <a href="../projects/TaskflowProjects.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Design System v2</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">4</span>
+          </a>
+          <a href="../projects/TaskflowProjects.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary-container" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Q1 Product Launch</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">6</span>
+          </a>
+          <a href="../projects/TaskflowProjects.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-tertiary-container" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Mobile App 3.0</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">3</span>
+          </a>
+          <a href="../projects/TaskflowProjects.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Client Onboarding</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">0</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase px-gutter-sm mb-gutter-xs">Categories</span>
+          <div class="flex flex-wrap gap-gutter-xs px-gutter-sm">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm">Deep Work</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm">Engineering</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm">Brand &amp; UI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-headline text-label-md border border-outline-variant">ML</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Maya Lin</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Product Lead</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content: Empty State -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-page-margin max-w-6xl mx-auto w-full flex flex-col justify-center items-center">
+
+      <section aria-label="Empty focus queue" class="w-full max-w-lg p-gutter-xl rounded-lg bg-surface-container border border-outline-variant flex flex-col items-center text-center gap-gutter-lg">
+        <!-- Concentric Botanical Emblem -->
+        <div class="w-28 h-28 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center">
+          <div class="w-20 h-20 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+            <svg width="44" height="44" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M8.5 18L13.5 23L24 9.5" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M13.5 23C13.2 17.5 10.5 14 7.5 12.5C10.8 11.8 13.5 13.8 14.2 16.5" stroke="#CCFF80" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="24" cy="9.5" r="1.75" fill="#FFB95F"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">FOCUS QUEUE CLEAR</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">All caught up for now</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+            There are no pending tasks in your Focus Queue. Take a quiet moment, or plant your next priority to keep your momentum growing.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <a href="../dashboard/TaskflowDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create a task</span>
+          </a>
+          <a href="../upcoming/TaskflowUpcoming.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Browse upcoming week</span>
+          </a>
+        </div>
+
+        <!-- Subtle Shortcut Hints -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-md border-t border-outline-variant w-full">
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface-variant">
+            <kbd class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary">N</kbd>
+            <span data-design-text-token="label-md" class="font-label text-label-md">New task</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface-variant">
+            <kbd class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary">/</kbd>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Quick search</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs text-on-surface-variant">
+            <kbd class="px-gutter-xs py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-primary">G</kbd>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Projects</span>
+          </span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const sidebar = document.getElementById('app-sidebar');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeMobileBtn = document.getElementById('close-mobile-menu');
+      if (mobileMenuBtn && sidebar) {
+        mobileMenuBtn.addEventListener('click', () => {
+          sidebar.classList.remove('hidden');
+          sidebar.classList.add('fixed', 'inset-y-0', 'left-0', 'flex');
+        });
+      }
+      if (closeMobileBtn && sidebar) {
+        closeMobileBtn.addEventListener('click', () => {
+          sidebar.classList.add('hidden');
+          sidebar.classList.remove('fixed', 'inset-y-0', 'left-0', 'flex');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
