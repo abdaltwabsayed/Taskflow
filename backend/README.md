@@ -1,10 +1,10 @@
 # Taskflow backend
 
-A Spring Boot 4 API (Java 17) that stores its data in MongoDB.
+A Spring Boot 4 API (Java 25) that stores its data in MongoDB.
 
 ## Run it
 
-You need MongoDB running on `localhost:27017`, and `JAVA_HOME` pointing to JDK 17 or newer.
+You need MongoDB running on `localhost:27017`, and `JAVA_HOME` pointing to JDK 25.
 
 ```powershell
 .\run.cmd         # start the API on http://localhost:8080
