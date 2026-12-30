@@ -23,6 +23,12 @@ describe('Login', () => {
     TestBed.inject(HttpTestingController).expectNone('/api/auth/login');
   });
 
+  it('has links back to the home page and to the register page', () => {
+    const navbar = fixture.nativeElement.querySelector('app-public-navbar');
+    expect(navbar.querySelector('a[href="/"]')).toBeTruthy();
+    expect(navbar.querySelector('a[href="/register"]')).toBeTruthy();
+  });
+
   it('asks for a name only when registering', async () => {
     const nameInput = () => fixture.nativeElement.querySelector('[formControlName=name]');
     expect(nameInput()).toBeNull();

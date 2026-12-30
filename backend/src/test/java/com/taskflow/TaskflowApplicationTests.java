@@ -23,7 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 /** Calls the real API with a separate "taskflow_test" database, so your own data is never touched. */
-@SpringBootTest(properties = "spring.mongodb.uri=mongodb://localhost:27017/taskflow_test")
+@SpringBootTest(properties = "spring.mongodb.database=taskflow_test")
 @AutoConfigureMockMvc
 class TaskflowApplicationTests {
 

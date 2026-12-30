@@ -1,10 +1,15 @@
+server:
+  # Hosting platforms choose the port through the PORT variable.
+  port: ${PORT:8080}
+
 spring:
   application:
     name: taskflow
   mongodb:
     # The database is created the first time something is saved.
     # Open the same address in MongoDB Compass to see the data.
-    uri: ${MONGODB_URI:mongodb://localhost:27017/taskflow}
+    uri: ${MONGODB_URI:mongodb://localhost:27017}
+    database: ${MONGODB_DATABASE:taskflow}
   data:
     mongodb:
       # Creates the indexes marked with @Indexed, like the unique email.

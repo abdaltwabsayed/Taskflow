@@ -1,0 +1,42 @@
+<app-public-navbar />
+
+<main class="mx-auto flex max-w-6xl flex-col gap-16 px-4 py-12 md:gap-24 md:px-8 md:py-20">
+  <section class="flex flex-col items-center gap-6 text-center">
+    <p class="text-label-lg text-secondary">{{ i18n.t('home.eyebrow') }}</p>
+    <h1 class="max-w-3xl font-display text-display-lg text-balance md:text-[56px]! md:leading-[1.15]!">{{ i18n.t('home.title') }}</h1>
+    <p class="max-w-xl text-body-lg text-pretty text-on-surface-variant">{{ i18n.t('home.text') }}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a routerLink="/register" class="btn-primary">{{ i18n.t('auth.register') }}</a>
+      <a routerLink="/login" class="btn-secondary">{{ i18n.t('auth.login') }}</a>
+    </div>
+    <img [src]="'preview-' + i18n.language() + '.webp'" [alt]="i18n.t('home.preview')" width="1280" height="800"
+      class="brand-glow mt-6 h-auto w-full rounded-md border border-outline-variant" />
+  </section>
+
+  <section id="features" class="flex flex-col gap-6">
+    <h2 class="font-headline text-headline-lg">{{ i18n.t('home.featuresTitle') }}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      @for (feature of features; track feature.icon) {
+        <article class="card flex gap-4 p-6">
+          <span class="icon text-[28px]! text-primary" aria-hidden="true">{{ feature.icon }}</span>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline text-headline-sm">{{ i18n.t(feature.title) }}</h3>
+            <p class="text-body-lg text-on-surface-variant">{{ i18n.t(feature.text) }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <app-poem-quote id="poem" class="block" />
+
+  <section class="flex flex-col items-center gap-4 text-center">
+    <h2 class="font-headline text-headline-lg">{{ i18n.t('home.ctaTitle') }}</h2>
+    <p class="text-body-lg text-on-surface-variant">{{ i18n.t('home.ctaText') }}</p>
+    <a routerLink="/register" class="btn-primary">{{ i18n.t('home.start') }}</a>
+  </section>
+</main>
+
+<footer class="border-t border-outline-variant px-4 py-6 text-center text-body-md text-on-surface-variant">
+  {{ i18n.t('home.footer') }}
+</footer>

@@ -1,4 +1,6 @@
-<main class="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 p-4 py-8">
+<app-public-navbar />
+
+<main class="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-3xl flex-col items-center justify-center gap-8 p-4 py-8">
   <img src="taskflow-logo-dark.png" alt="Taskflow" class="h-20 w-auto" />
 
   <section class="card w-full max-w-sm animate-slide-up p-6">
@@ -50,9 +52,4 @@
   </section>
 
   <app-poem-quote class="w-full" />
-
-  <button type="button" class="flex items-center gap-2 text-label-lg text-on-surface-variant hover:text-primary" (click)="i18n.toggle()">
-    <span class="icon" aria-hidden="true">translate</span>
-    {{ i18n.language() === 'ar' ? 'English' : 'العربية' }}
-  </button>
 </main>

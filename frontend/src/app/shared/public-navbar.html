@@ -1,0 +1,17 @@
+<header class="sticky top-0 z-30 border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 md:gap-6 md:px-8">
+    <a routerLink="/" class="flex items-center gap-2" aria-label="Taskflow">
+      <img src="taskflow-mark-dark.png" alt="" class="size-9" />
+      <span class="font-headline text-headline-sm max-sm:hidden">Taskflow</span>
+    </a>
+    <a routerLink="/" fragment="features" class="text-label-lg text-on-surface-variant hover:text-primary max-md:hidden">{{ i18n.t('home.features') }}</a>
+    <a routerLink="/" fragment="poem" class="text-label-lg text-on-surface-variant hover:text-primary max-md:hidden">{{ i18n.t('home.poem') }}</a>
+
+    <button type="button" class="ms-auto flex items-center gap-1 rounded p-2 text-label-lg text-on-surface-variant hover:text-primary" (click)="i18n.toggle()">
+      <span class="icon" aria-hidden="true">translate</span>
+      {{ i18n.language() === 'ar' ? 'English' : 'العربية' }}
+    </button>
+    <a routerLink="/login" routerLinkActive="text-primary" ariaCurrentWhenActive="page" class="rounded p-2 text-label-lg whitespace-nowrap hover:text-primary">{{ i18n.t('auth.login') }}</a>
+    <a routerLink="/register" ariaCurrentWhenActive="page" routerLinkActive class="btn-primary whitespace-nowrap">{{ i18n.t('home.start') }}</a>
+  </nav>
+</header>

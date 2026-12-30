@@ -4,7 +4,7 @@ A Spring Boot 4 API (Java 25) that stores its data in MongoDB.
 
 ## Run it
 
-You need MongoDB running on `localhost:27017`, and `JAVA_HOME` pointing to JDK 25.
+You need MongoDB running on `localhost:27017`, and JDK 25. `run.cmd` finds it in `%USERPROFILE%\.jdk`; otherwise point `JAVA_HOME` to it.
 
 ```powershell
 .\run.cmd         # start the API on http://localhost:8080
@@ -40,5 +40,7 @@ Everything except register and login needs the header `Authorization: Bearer <to
 
 Optional environment variables:
 
-- `MONGODB_URI`: another database address.
-- `JWT_SECRET`: at least 32 characters. Without it, everyone has to log in again after each restart.
+- `MONGODB_URI`: another MongoDB server, for example Atlas.
+- `MONGODB_DATABASE`: the database name. The default is `taskflow`.
+- `PORT`: the default is `8080`.
+- `JWT_SECRET`: at least 32 characters. Without it, everyone has to log in again after each restart. Always set it when you deploy.

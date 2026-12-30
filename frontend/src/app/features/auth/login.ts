@@ -6,11 +6,12 @@ import { AuthService } from '../../core/auth.service';
 import { TextKey } from '../../core/i18n/en';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { PoemQuote } from '../../shared/poem-quote';
+import { PublicNavbar } from '../../shared/public-navbar';
 
 /** Used by both /login and /register. The route tells us which one through "register". */
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, PoemQuote],
+  imports: [ReactiveFormsModule, RouterLink, PoemQuote, PublicNavbar],
   templateUrl: './login.html',
 })
 export class Login {

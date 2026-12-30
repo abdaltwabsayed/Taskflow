@@ -7,6 +7,10 @@ rem "mvnw spring-boot:run" fails in this folder. We use relative paths instead.
 setlocal
 cd /d "%~dp0"
 set MAVEN_BASEDIR=.
+
+rem The project needs JDK 25. Use the one in %USERPROFILE%\.jdk when it is there.
+for /d %%D in ("%USERPROFILE%\.jdk\jdk-25*") do set "JAVA_HOME=%%~D"
+
 if not "%~1"=="" (
   call .\mvnw.cmd %*
   exit /b

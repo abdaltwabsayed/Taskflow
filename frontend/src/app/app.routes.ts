@@ -1,10 +1,20 @@
+import { inject } from '@angular/core';
 import { Routes } from '@angular/router';
+import { AuthService } from './core/auth.service';
 import { authGuard, guestGuard } from './core/auth.guard';
 
 // loadComponent downloads a page only when it is first opened.
 const login = () => import('./features/auth/login').then((m) => m.Login);
 
 export const routes: Routes = [
+  {
+    // "/" is the public home page for visitors. After login this route no longer
+    // matches, so "/" falls through to the dashboard below.
+    path: '',
+    pathMatch: 'full',
+    canMatch: [() => !inject(AuthService).user()],
+    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+  },
   { path: 'login', canActivate: [guestGuard], loadComponent: login },
   { path: 'register', canActivate: [guestGuard], loadComponent: login, data: { register: true } },
   {

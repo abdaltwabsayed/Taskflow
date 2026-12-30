@@ -1,6 +1,26 @@
-<main class="flex min-h-screen flex-col items-center justify-center gap-4 p-4 text-center">
-  <p class="text-gradient font-display text-display-lg">404</p>
-  <h1 class="font-headline text-headline-md">{{ i18n.t('notFound.title') }}</h1>
-  <p class="text-body-md text-on-surface-variant">{{ i18n.t('notFound.text') }}</p>
+<main class="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-6 p-4 text-center">
+  <p class="text-gradient font-display text-[96px] leading-none font-bold" aria-hidden="true">404</p>
+  <div class="flex flex-col gap-2">
+    <h1 class="font-headline text-headline-lg text-balance">{{ i18n.t('notFound.title') }}</h1>
+    <p class="text-body-lg text-pretty text-on-surface-variant">{{ i18n.t('notFound.text') }}</p>
+  </div>
+
+  <label class="card flex w-full cursor-pointer items-center gap-4 p-4 text-start">
+    <!-- preventDefault keeps the box unchecked, forever -->
+    <input type="checkbox" class="task-checkbox" (click)="$event.preventDefault(); tries.set(tries() + 1)" />
+    <span class="flex flex-1 flex-col gap-1">
+      <span class="text-title-md">{{ i18n.t('notFound.task') }}</span>
+      <span class="font-mono text-label-md text-outline"><bdi>TF-404</bdi></span>
+    </span>
+    <span class="rounded-full bg-error-container px-2 py-1 text-label-sm text-on-error-container">{{ i18n.t('priority.URGENT') }}</span>
+  </label>
+
+  <div class="flex min-h-12 flex-col gap-1" aria-live="polite">
+    @if (tries()) {
+      <p class="text-body-lg text-primary">{{ excuse() }}</p>
+      <p class="text-label-md text-outline">{{ i18n.t('notFound.tries', { n: tries() }) }}</p>
+    }
+  </div>
+
   <a routerLink="/" class="btn-primary">{{ i18n.t('notFound.back') }}</a>
 </main>
