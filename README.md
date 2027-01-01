@@ -34,7 +34,7 @@ Angular 22 · Spring Boot 4 · MongoDB · Tailwind CSS 4
 | **Projects** | **Upcoming** |
 | ![Project cards with their progress](docs/images/projects.webp) | ![The seven-day calendar and its tasks](docs/images/upcoming.webp) |
 | **Focus Queue** | **Page not found** |
-| ![The next task, shown large](docs/images/focus.webp) | ![The 404 page, with a task that refuses to be completed](docs/images/not-found.webp) |
+| ![The next task, shown large](docs/images/focus.webp) | ![The 404 page: a sheet of paper in sunglasses runs away with a suitcase](docs/images/not-found.webp) |
 
 <p align="center">
   <img src="docs/images/mobile.webp" alt="The dashboard on a phone" width="240">

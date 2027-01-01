@@ -13,10 +13,11 @@ import { I18nService } from '../core/i18n/i18n.service';
         <figcaption class="text-label-md text-secondary">أبو الطيب المتنبي</figcaption>
       } @else {
         <blockquote class="font-headline text-headline-sm text-primary">
-          Still achieving, still pursuing,<br />Learn to labor and to wait.
+          The heights by great men reached and kept<br />Were not attained by sudden flight,<br />But they, while
+          their companions slept,<br />Were toiling upward in the night.
         </blockquote>
         <figcaption class="text-label-md text-secondary">
-          Henry Wadsworth Longfellow, “A Psalm of Life”
+          Henry Wadsworth Longfellow, “The Ladder of St. Augustine”
         </figcaption>
       }
     </figure>

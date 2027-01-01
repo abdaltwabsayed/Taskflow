@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- speed lines and dust -->
+  <g stroke="#54EBAF" stroke-width="5" opacity=".7">
+    <path d="M12 82h34M4 112h30M16 142h26"/>
+  </g>
+  <g fill="#424936">
+    <circle cx="36" cy="214" r="11"/><circle cx="54" cy="219" r="8"/><circle cx="18" cy="220" r="7"/>
+  </g>
+  <ellipse cx="138" cy="229" rx="66" ry="5" fill="#0A0F0C"/>
+  <!-- legs and sneakers -->
+  <g stroke="#DFE4DD" stroke-width="7">
+    <path d="M114 168l-18 24-30-4"/>
+    <path d="M150 170l24 18-6 30"/>
+  </g>
+  <path d="M68 176c-10 0-14 8-12 22 6 3 12 1 13-5z" fill="#FFB95F"/>
+  <path d="M160 214h14c14 0 22 4 22 12h-36z" fill="#FFB95F"/>
+  <!-- the arm behind, with the suitcase -->
+  <path d="M92 118l-22 20 6 14" stroke="#DFE4DD" stroke-width="7"/>
+  <g transform="rotate(10 76 168)">
+    <path d="M67 154v-6h18v6" stroke="#FFB95F" stroke-width="4"/>
+    <rect x="50" y="154" width="52" height="34" rx="5" fill="#EE9800"/>
+    <path d="M62 154v34M90 154v34" stroke="#5B3800" stroke-width="4"/>
+    <!-- a sock that did not fit -->
+    <path d="M70 188v12h10" stroke="#B1FFD7" stroke-width="7"/>
+  </g>
+  <!-- the page -->
+  <g transform="rotate(9 138 100)">
+    <path d="M94 28h66l26 26v112a8 8 0 0 1-8 8H94a8 8 0 0 1-8-8V36a8 8 0 0 1 8-8z" fill="#F4F8EE"/>
+    <path d="M160 28v18a8 8 0 0 0 8 8h18z" fill="#A3E635"/>
+    <path d="M102 138h66M102 154h42" stroke="#C2CAB0" stroke-width="6"/>
+    <!-- sunglasses -->
+    <path d="M100 72h78" stroke="#101511" stroke-width="5"/>
+    <path d="M104 72h30v8a15 15 0 0 1-30 0zM143 72h30v8a15 15 0 0 1-30 0z" fill="#101511"/>
+    <path d="M111 78l6 7M150 78l6 7" stroke="#CCFF80" stroke-width="3"/>
+    <!-- a raised eyebrow and a smirk -->
+    <path d="M146 62q12-9 24-3" stroke="#101511" stroke-width="4"/>
+    <path d="M126 114q20 12 34-7" stroke="#101511" stroke-width="5"/>
+  </g>
+  <!-- the front arm, waving goodbye -->
+  <path d="M180 124l30-8 8-32" stroke="#DFE4DD" stroke-width="7"/>
+  <path d="M218 84l-9-12M218 84l1-16M218 84l11-11" stroke="#DFE4DD" stroke-width="5"/>
+  <path d="M238 58q8 8 8 18M200 54q-8 4-10 12" stroke="#CCFF80" stroke-width="4"/>
+  <!-- sweat -->
+  <path d="M78 34q-9 11 0 14 9-3 0-14zM62 54q-7 9 0 12 7-3 0-12z" fill="#54EBAF"/>
+</svg>

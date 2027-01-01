@@ -83,7 +83,7 @@ The API's messages are in your Vercel project under **Logs**.
 
 The website stays on Vercel, and [Render](https://render.com) runs the same Dockerfile. Its free service sleeps after 15 minutes and takes about a minute to wake up.
 
-1. On Render, create a **Web Service** from the repository. Set the **Root Directory** to `backend`, the language to **Docker**, and the instance type to **Free**.
+1. Open [dashboard.render.com](https://dashboard.render.com) (this is Render, not Vercel). Press **+ New**, then **Web Service**, and connect the repository. Set **Language** to **Docker**, **Root Directory** to `backend`, and **Compute** to **Free**.
 2. Add the same `MONGODB_URI` and `JWT_SECRET` there, and deploy.
 3. In `vercel.json`, remove the `backend` service and send `/api` to Render:
 
